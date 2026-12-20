@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d13">
+<title>Smart Desk Clock A | مرکز کنترل</title>
+<style>
+:root{--bg:#090d13;--panel:#111923;--panel2:#172330;--line:#263646;--text:#eef5fb;--muted:#91a4b7;--green:#55e0a3;--blue:#6eb8ff;--red:#ff7777;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#152b30 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;background:#090d13ee;backdrop-filter:blur(16px);z-index:5}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#62edb0,#2d9d9c);display:grid;place-items:center;color:#07130f;font-size:22px}
+.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 13px}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1450px;margin:auto;min-height:calc(100vh - 76px)}
+aside{padding:22px 15px;border-left:1px solid var(--line)}.navtitle{color:#71869a;font-size:11px;margin:12px 12px}
+nav button{width:100%;text-align:right;background:none;color:#b9c8d6;border:0;padding:13px 14px;border-radius:12px;margin:3px 0;cursor:pointer;font:inherit;font-size:13px}
+nav button.active,nav button:hover{background:#1b3037;color:var(--green)}
+main{padding:28px;max-width:1100px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:16px;margin:0 0 17px}p.sub{color:var(--muted);font-size:13px;margin:0 0 25px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#131e29,#101720);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.cardhead small{color:var(--muted)}
+.clock{font-size:42px;font-weight:800;letter-spacing:2px;color:var(--green);direction:ltr;text-align:right}.date{color:var(--muted);font-size:13px;margin-top:8px}
+label{display:block;font-size:13px;color:#c5d2df;margin:14px 0 8px}input,select{width:100%;background:#0b121a;color:var(--text);border:1px solid #304354;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}
+input[type=range]{padding:0;accent-color:var(--green)}input[type=checkbox]{width:auto;accent-color:var(--green);transform:scale(1.2)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #24313d}.rowline:last-child{border:0}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:#07140f;font-weight:800;cursor:pointer;font:inherit}.btn.secondary{background:#223342;color:#dce9f5}.btn.danger{background:#542b32;color:#ffd9dc}
+.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.note{padding:12px 14px;border-radius:12px;background:#1a2934;color:#afc4d5;font-size:12px;line-height:1.8;margin-top:12px}.warn{background:#382a1b;color:#f3d19c}
+.value{font-size:13px;color:var(--green);direction:ltr}.switch{width:46px;height:26px;appearance:none;background:#354656;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:checked{background:#2b9f75}.switch:before{content:"";position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;right:3px;transition:.2s}.switch:checked:before{right:23px}
+.stat{font-size:24px;font-weight:700;margin:5px 0;color:var(--green)}.muted{color:var(--muted);font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#toast{position:fixed;bottom:22px;left:22px;background:#1e3b34;border:1px solid #32785e;color:#dfffee;padding:13px 18px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:20}#toast.show{opacity:1;transform:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);padding:10px;overflow:auto}nav{display:flex;gap:5px;min-width:max-content}nav button{width:auto;white-space:nowrap;padding:10px}.navtitle{display:none}main{padding:18px}.grid{grid-template-columns:1fr}header{padding:0 15px}.clock{font-size:36px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">◷</div><div>SMART DESK CLOCK A<div class="muted">مرکز تنظیمات آفلاین</div></div></div><div class="status">● بدون نیاز به اتصال دستگاه</div></header>
+<div class="layout">
+<aside><div class="navtitle">مدیریت ساعت</div><nav id="nav">
+<button class="active" data-page="home">⌂　داشبورد</button>
+<button data-page="time">◷　ساعت و تاریخ</button>
+<button data-page="display">☼　نمایشگر و روشنایی</button>
+<button data-page="power">◉　مدیریت انرژی</button>
+<button data-page="network">⌁　تنظیمات Wi‑Fi</button>
+<button data-page="bluetooth">ᛒ　بلوتوث</button>
+<button data-page="gestures">✋　کنترل حرکتی</button>
+<button data-page="sensors">⌁　حسگرها</button>
+<button data-page="tools">⏱　زنگ و ابزارها</button>
+<button data-page="system">⚙　سیستم و به‌روزرسانی</button>
+</nav></aside>
+<main>
+<section class="page active" id="home"><h1>داشبورد</h1><p class="sub">تنظیمات این پنل روی همین مرورگر ذخیره می‌شوند و بدون اتصال ساعت هم قابل استفاده‌اند.</p>
+<div class="grid">
+<div class="card"><div class="cardhead"><h2>زمان فعلی</h2><small>ساعت دستگاه شما</small></div><div class="clock" id="liveClock">--:--:--</div><div class="date" id="liveDate"></div></div>
+<div class="card"><div class="cardhead"><h2>وضعیت پنل</h2><small>حالت آفلاین</small></div><div class="stat">آماده</div><div class="muted">تنظیمات محلی فعال است؛ ساعت سخت‌افزاری متصل نیست.</div></div>
+<div class="card"><h2>میانبر روشنایی</h2><label>روشنایی رابط</label><input id="homeBright" type="range" min="10" max="100" value="80"><div class="value" id="homeBrightVal">80%</div></div>
+<div class="card"><h2>ذخیره تنظیمات</h2><p class="muted">هر تغییری به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود.</p><div class="actions"><button class="btn secondary" id="exportBtn">خروجی تنظیمات</button><button class="btn secondary" id="resetBtn">بازنشانی تنظیمات</button></div></div>
+</div></section>
+<section class="page" id="time"><h1>ساعت و تاریخ</h1><p class="sub">تنظیمات نمایش ساعت و قالب زمان را مدیریت کن.</p>
+<div class="card"><h2>قالب زمان</h2><label>قالب نمایش</label><select id="timeFormat"><option value="24">۲۴ ساعته</option><option value="12">۱۲ ساعته</option></select><label>منطقه زمانی</label><select id="timezone"><option value="local">زمان محلی دستگاه</option><option value="UTC">UTC</option></select><div class="rowline"><span>نمایش ثانیه</span><input class="switch" type="checkbox" id="showSeconds" checked></div><div class="rowline"><span>نمایش تاریخ</span><input class="switch" type="checkbox" id="showDate" checked></div></div>
+<div class="card"><h2>زنگ هشدار</h2><label>زمان زنگ</label><input type="time" id="alarmTime" value="07:00"><div class="rowline"><span>فعال‌سازی زنگ در این پنل</span><input class="switch" type="checkbox" id="alarmEnabled"></div><div class="note">این زنگ فقط وقتی همین صفحه باز و فعال باشد هشدار می‌دهد؛ برای زنگ سخت‌افزاری باید ساعت به برد متصل شود.</div></div></section>
+<section class="page" id="display"><h1>نمایشگر و روشنایی</h1><p class="sub">ظاهر پنل و مقادیر موردنظر برای نمایشگر ساعت را تنظیم کن.</p>
+<div class="card"><h2>روشنایی</h2><label>سطح روشنایی <span class="value" id="brightVal">80%</span></label><input type="range" id="brightness" min="10" max="100" value="80"><div class="rowline"><span>روشنایی خودکار</span><input class="switch" type="checkbox" id="autoBrightness"></div><div class="rowline"><span>کاهش نور در شب</span><input class="switch" type="checkbox" id="nightDim"></div></div>
+<div class="card"><h2>نمایش اطلاعات</h2><div class="rowline"><span>نمایش دما</span><input class="switch" type="checkbox" id="showTemp" checked></div><div class="rowline"><span>نمایش رطوبت</span><input class="switch" type="checkbox" id="showHumidity" checked></div><div class="rowline"><span>نمایش وضعیت آب‌وهوا</span><input class="switch" type="checkbox" id="showWeather" checked></div></div></section>
+<section class="page" id="power"><h1>مدیریت انرژی</h1><p class="sub">قواعد مصرف انرژی را برای پیکربندی آینده ساعت تعیین کن.</p>
+<div class="card"><div class="rowline"><span>حالت کم‌مصرف (Low Power)</span><input class="switch" type="checkbox" id="lowPower"></div><label>زمان خاموشی نمایشگر (دقیقه)</label><input type="number" min="0" max="240" id="screenTimeout" value="5"><label>سطح روشنایی در حالت کم‌مصرف</label><input type="range" min="1" max="50" id="lowBright" value="20"><div class="value" id="lowBrightVal">20%</div></div></section>
+<section class="page" id="network"><h1>تنظیمات Wi‑Fi</h1><p class="sub">مشخصات شبکه را به‌صورت محلی نگه‌دار تا هنگام اتصال برد بتوانی از آن استفاده کنی.</p>
+<div class="card"><h2>شبکه بی‌سیم موردنظر</h2><label>نام شبکه (SSID)</label><input id="ssid" placeholder="نام Wi‑Fi"><label>رمز عبور</label><input id="wifiPass" type="password" placeholder="رمز شبکه"><label>نوع IP</label><select id="ipMode"><option value="dhcp">دریافت خودکار (DHCP)</option><option value="static">IP ثابت</option></select><div id="staticFields" hidden><label>آدرس IP</label><input id="staticIP" placeholder="192.168.1.50"><label>دروازه (Gateway)</label><input id="gateway" placeholder="192.168.1.1"><label>DNS</label><input id="dns" placeholder="1.1.1.1"></div><div class="note">این اطلاعات فقط در مرورگر ذخیره می‌شوند و به شبکه وصل نمی‌شوند. رمز Wi‑Fi را روی دستگاه عمومی ذخیره نکن.</div></div></section>
+<section class="page" id="bluetooth"><h1>بلوتوث</h1><p class="sub">ترجیحات بلوتوث را برای زمان راه‌اندازی برد تنظیم کن.</p><div class="card"><div class="rowline"><span>فعال بودن بلوتوث در پیکربندی</span><input class="switch" type="checkbox" id="btEnabled"></div><label>نام نمایشی دستگاه</label><input id="btName" value="Smart Desk Clock A"><div class="note">مرورگر بدون سخت‌افزار و مجوزهای لازم نمی‌تواند بلوتوث ESP32 را روشن یا خاموش کند؛ این صفحه فقط پروفایل تنظیمات را ذخیره می‌کند.</div></div></section>
+<section class="page" id="gestures"><h1>کنترل حرکتی</h1><p class="sub">حساسیت و عملکرد ژست‌های دست را پیکربندی کن.</p><div class="card"><div class="rowline"><span>فعال‌سازی کنترل حرکتی</span><input class="switch" type="checkbox" id="gestureEnabled" checked></div><label>حساسیت سنسور</label><input type="range" min="1" max="10" id="gestureSensitivity" value="5"><div class="value" id="gestureVal">5 از 10</div><label>حرکت دست به چپ</label><select id="gestureLeft"><option>رفتن به صفحه بعد</option><option>کاهش روشنایی</option><option>خاموش کردن نمایشگر</option></select><label>حرکت دست به راست</label><select id="gestureRight"><option>رفتن به صفحه قبل</option><option>افزایش روشنایی</option><option>روشن کردن نمایشگر</option></select><label>حرکت دست به بالا</label><select id="gestureUp"><option>افزایش صدا</option><option>نمایش وضعیت هوا</option><option>هیچ‌کاری انجام نده</option></select></div></section>
+<section class="page" id="sensors"><h1>حسگرها</h1><p class="sub">واحدها و حدود هشدار را انتخاب کن. مقدار زنده فقط پس از اتصال سنسور در دسترس خواهد بود.</p><div class="card"><label>واحد دما</label><select id="tempUnit"><option value="C">سانتی‌گراد (°C)</option><option value="F">فارنهایت (°F)</option></select><label>حد هشدار دمای بالا</label><input type="number" id="tempLimit" value="35"><label>حد هشدار رطوبت بالا (%)</label><input type="number" id="humidityLimit" value="75"><div class="note warn">وضعیت فعلی حسگر: متصل نیست. هیچ عدد ساختگی نمایش داده نمی‌شود.</div></div></section>
+<section class="page" id="tools"><h1>ابزارهای ساعت</h1><p class="sub">ابزارهای کاربردی همین پنل، بدون نیاز به اتصال ساعت.</p><div class="grid"><div class="card"><h2>کرنومتر</h2><div class="clock" id="stopwatch">00:00.0</div><div class="actions"><button class="btn" id="swStart">شروع</button><button class="btn secondary" id="swReset">بازنشانی</button></div></div><div class="card"><h2>تایمر</h2><label>مدت (دقیقه)</label><input type="number" min="1" max="999" id="timerMinutes" value="5"><div class="stat" id="timerDisplay">05:00</div><div class="actions"><button class="btn" id="timerStart">شروع تایمر</button><button class="btn secondary" id="timerReset">توقف/بازنشانی</button></div></div></div></section>
+<section class="page" id="system"><h1>سیستم و به‌روزرسانی</h1><p class="sub">اطلاعات و فایل‌های پیکربندی را مدیریت کن.</p><div class="card"><h2>نسخه پنل</h2><div class="stat">1.2.0</div><div class="muted">نسخه رابط کاربری آفلاین</div><hr><h2>فایل پشتیبان تنظیمات</h2><input type="file" id="importFile" accept="application/json"><div class="actions"><button class="btn secondary" id="downloadConfig">دانلود پشتیبان</button></div></div><div class="card"><h2>به‌روزرسانی Firmware</h2><label>انتخاب فایل firmware با فرمت bin</label><input type="file" id="firmwareFile" accept=".bin,application/octet-stream"><div class="note warn">به‌روزرسانی واقعی firmware بدون اتصال ESP32، انتخاب پورت و ارتباط امن با برد ممکن نیست. این پنل فایل را آپلود یا روی دستگاه نصب نمی‌کند.</div><button class="btn secondary" disabled>نصب روی دستگاه (نیازمند اتصال برد)</button></div></section>
+</main></div><div id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const defaults={timeFormat:'24',timezone:'local',showSeconds:true,showDate:true,alarmTime:'07:00',alarmEnabled:false,brightness:80,autoBrightness:false,nightDim:false,showTemp:true,showHumidity:true,showWeather:true,lowPower:false,screenTimeout:5,lowBright:20,ssid:'',wifiPass:'',ipMode:'dhcp',staticIP:'',gateway:'',dns:'',btEnabled:false,btName:'Smart Desk Clock A',gestureEnabled:true,gestureSensitivity:5,gestureLeft:'رفتن به صفحه بعد',gestureRight:'رفتن به صفحه قبل',gestureUp:'افزایش صدا',tempUnit:'C',tempLimit:35,humidityLimit:75};
+let settings={...defaults};try{settings={...settings,...JSON.parse(localStorage.getItem('sdcA_settings')||'{}')}}catch(e){}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function save(){const data={};Object.keys(defaults).forEach(k=>{const el=$(k);if(el)data[k]=el.type==='checkbox'?el.checked:el.value});settings={...settings,...data};try{localStorage.setItem('sdcA_settings',JSON.stringify(settings));}catch(e){toast('ذخیره‌سازی مرورگر در دسترس نیست');return} }
+function load(){Object.keys(defaults).forEach(k=>{const el=$(k);if(!el)return;const v=settings[k];if(el.type==='checkbox')el.checked=!!v;else el.value=v});$('staticFields').hidden=$('ipMode').value!=='static';updateValues()}
+function updateValues(){$('brightVal').textContent=$('brightness').value+'%';$('homeBrightVal').textContent=$('brightness').value+'%';$('homeBright').value=$('brightness').value;$('lowBrightVal').textContent=$('lowBright').value+'%';$('gestureVal').textContent=$('gestureSensitivity').value+' از 10';document.documentElement.style.filter='brightness('+(.65+Number($('brightness').value)/285)+')'}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b))});
+document.querySelectorAll('input,select').forEach(el=>{if(el.id && el.id!=='importFile'&&el.id!=='firmwareFile'&&el.id!=='timerMinutes')el.addEventListener('change',()=>{if(el.id==='ipMode')$('staticFields').hidden=el.value!=='static';save();updateValues();toast('تنظیمات ذخیره شد')});if(el.type==='range')el.addEventListener('input',()=>{if(el.id==='homeBright')$('brightness').value=el.value;if(el.id==='brightness')$('homeBright').value=el.value;updateValues();save()})});
+$('homeBright').addEventListener('input',()=>{$('brightness').value=$('homeBright').value;updateValues();save()});
+function clock(){const d=new Date();let opts={hour:'2-digit',minute:'2-digit',timeZone:settings.timezone==='UTC'?'UTC':undefined,hour12:settings.timeFormat==='12'};if($('showSeconds').checked)opts.second='2-digit';$('liveClock').textContent=new Intl.DateTimeFormat('fa-IR',opts).format(d);$('liveDate').textContent=$('showDate').checked?new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(d):''}setInterval(clock,500);
+let swRun=false,swStart=0,swElapsed=0,swInterval=null;function swDraw(){let ms=swElapsed+(swRun?Date.now()-swStart:0),s=ms/1000;$('stopwatch').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor((s%1)*10)}
+$('swStart').onclick=()=>{if(swRun){swElapsed+=Date.now()-swStart;swRun=false;clearInterval(swInterval);$('swStart').textContent='ادامه'}else{swStart=Date.now();swRun=true;swInterval=setInterval(swDraw,100);$('swStart').textContent='توقف'}};$('swReset').onclick=()=>{swRun=false;clearInterval(swInterval);swElapsed=0;swDraw();$('swStart').textContent='شروع'};
+let timerInt=null,timerLeft=300;function timerDraw(){$('timerDisplay').textContent=String(Math.floor(timerLeft/60)).padStart(2,'0')+':'+String(timerLeft%60).padStart(2,'0')}
+$('timerStart').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('timerStart').textContent='ادامه';return}if(timerLeft<=0)timerLeft=Math.max(1,Number($('timerMinutes').value))*60;$('timerStart').textContent='توقف';timerInt=setInterval(()=>{timerLeft--;timerDraw();if(timerLeft<=0){clearInterval(timerInt);timerInt=null;$('timerStart').textContent='شروع تایمر';toast('زمان تایمر تمام شد');if('Notification'in window&&Notification.permission==='granted')new Notification('Smart Desk Clock A',{body:'زمان تایمر تمام شد'})}},1000)};
+$('timerReset').onclick=()=>{clearInterval(timerInt);timerInt=null;timerLeft=Math.max(1,Number($('timerMinutes').value))*60;timerDraw();$('timerStart').textContent='شروع تایمر'};
+$('exportBtn').onclick=$('downloadConfig').onclick=()=>download(JSON.stringify(settings,null,2),'smart-desk-clock-settings.json','application/json');
+$('resetBtn').onclick=()=>{if(confirm('همه تنظیمات به حالت اولیه برگردد؟')){settings={...defaults};localStorage.removeItem('sdcA_settings');load();save();toast('تنظیمات بازنشانی شد')}};
+function download(content,name,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('importFile').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());settings={...defaults,...obj};load();save();toast('پشتیبان بازیابی شد')}catch(err){toast('فایل تنظیمات معتبر نیست')}};
+$('alarmEnabled').addEventListener('change',()=>{if($('alarmEnabled').checked&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()});
+let alarmFired='';setInterval(()=>{if(!$('alarmEnabled').checked)return;const d=new Date(),key=d.toDateString()+$('alarmTime').value;if(d.getHours()===Number($('alarmTime').value.split(':')[0])&&d.getMinutes()===Number($('alarmTime').value.split(':')[1])&&alarmFired!==key){alarmFired=key;toast('⏰ زمان زنگ هشدار');if('Notification'in window&&Notification.permission==='granted')new Notification('زنگ Smart Desk Clock A')}},10000);
+load();clock();swDraw();timerDraw();
+})();
+</script></body></html>
